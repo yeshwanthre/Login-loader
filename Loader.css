@@ -1,0 +1,98 @@
+body {
+  margin: 0;
+  background: #0d0d0d;
+  font-family: Arial, sans-serif;
+}
+
+/* Fullscreen Loader */
+#loader-wrapper {
+  position: fixed;
+  inset: 0;
+  background: #0d0d0d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 1s ease, visibility 1s ease;
+  z-index: 9999;
+}
+
+/* Glow container */
+.loader-glow {
+  position: relative;
+  width: min(22vw, 110px);
+  height: min(22vw, 110px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Glow effect behind ring */
+.loader-glow::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: conic-gradient(
+    #ff0055 0deg,
+    #ffaa00 90deg,
+    #00ffcc 180deg,
+    #0055ff 270deg,
+    #ff0055 360deg
+  );
+  filter: blur(20px);
+  opacity: 0.6;
+  animation: spin 1s linear infinite, pulse 2s ease-in-out infinite;
+  z-index: 0;
+}
+
+/* Loader Ring */
+.loader {
+  width: min(18vw, 90px);
+  height: min(18vw, 90px);
+  border-radius: 50%;
+  background: conic-gradient(
+    #ff0055 0deg,
+    #ffaa00 90deg,
+    #00ffcc 180deg,
+    #0055ff 270deg,
+    #ff0055 360deg
+  );
+  animation: spin 1s linear infinite;
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 8px), black 0);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 8px), black 0);
+  position: relative;
+  z-index: 1;
+}
+
+/* Spin Animation */
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Glow Pulse Animation */
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+/* Fade out loader */
+#loader-wrapper.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Main content */
+#main-content {
+  color: white;
+  text-align: center;
+  padding-top: 50px;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+#main-content.visible {
+  opacity: 1;
+}
